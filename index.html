@@ -3,75 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pakistan Jobs Hub — Live Updated Careers</title>
+  <title>Pakistan Jobs Online</title>
   <style>
-    :root { --primary: #0f766e; --primary-dark: #115e59; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --vip: #d97706; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 20; }
-    .nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand h1 { font-size: 1.25rem; color: var(--primary); }
-    .brand p { font-size: 0.8rem; color: var(--muted); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .status { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
-    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .hero { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 36px 20px; text-align: center; }
-    .hero h2 { font-size: 1.8rem; margin-bottom: 8px; }
-    .hero p { opacity: 0.92; max-width: 680px; margin: 0 auto 20px; font-size: 0.95rem; }
-    .filters { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
-    .filters input, .filters select { padding: 10px 12px; border-radius: 8px; border: none; font-size: 0.92rem; }
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .badge { background: #e2e8f0; padding: 3px 8px; border-radius: 999px; font-size: 0.85rem; }
     .tabs { display: flex; gap: 8px; }
-    .tab { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 0.85rem; }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-    .job-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .job-card.vip { border-color: #f59e0b; background: #fffbeb; }
-    .badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; margin-right: 4px; }
-    .badge.vip { background: #fef3c7; color: #92400e; font-weight: 700; }
-    .meta { font-size: 0.84rem; color: var(--muted); }
-    .empty { background: var(--card); border: 1px dashed var(--border); border-radius: 12px; padding: 36px 20px; text-align: center; color: var(--muted); }
-    .payments-section { margin-top: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-    .payments-section h3 { margin-bottom: 6px; color: var(--primary); }
-    .payments-section > p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
-    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .pay-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #f8fafc; }
-    .pay-card h4 { margin-bottom: 8px; font-size: 1rem; }
-    .pay-card.jazz { border-top: 4px solid #dc2626; }
-    .pay-card.easy { border-top: 4px solid #16a34a; }
-    .pay-card.bank { border-top: 4px solid #2563eb; }
-    .pay-row { font-size: 0.88rem; margin-bottom: 4px; }
-    .copy-btn { margin-top: 8px; padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .tab { border: 1px solid #cbd5e1; background: #fff; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .tab.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .job-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .job-card.vip { border-color: #0f766e; }
+    .badge.vip { background: #ccfbf1; color: #0f766e; }
+    .meta { color: #475569; font-size: 0.9rem; margin: 0; }
+    .btn { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .empty { background: #fff; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 24px; text-align: center; margin-top: 14px; }
+    .payments-section { margin-top: 28px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pay-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; background: #f8fafc; }
+    .pay-row { font-size: 0.9rem; margin: 4px 0; }
+    .copy-btn { margin-top: 8px; padding: 6px 10px; border-radius: 6px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 14px; max-width: 600px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; font-size: 0.9rem; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.85rem; margin-top: 30px; border-top: 1px solid var(--border); }
-    @media (max-width: 720px) { .filters { grid-template-columns: 1fr; } .modal-grid { grid-template-columns: 1fr; } }
+    .modal { background: #fff; border-radius: 12px; max-width: 540px; width: 100%; padding: 20px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; font-size: 0.92rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    footer { text-align: center; color: #64748b; font-size: 0.85rem; padding: 24px 0; }
+    .stealth-link { color: inherit; text-decoration: none; opacity: 0.35; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="brand">
-        <h1>Pakistan Jobs Hub</h1>
-        <p>Live Updated Govt, Private &amp; Remote Careers</p>
-      </div>
-      <div class="nav-right">
-        <span id="syncStatus" class="status">Live Local Sync</span>
-        <a href="admin.html" class="btn btn-primary">VIP Admin</a>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <h2>Apni Dream Job Pakistan Mein Talash Karein</h2>
-    <p>FPSC, PPSC, NTS, Army, Bank, IT aur Private sectors ki taza tareen nokriyan — live sync ke sath.</p>
-    <div class="filters">
+  <div class="container">
+    <section class="filters">
       <input id="searchInput" type="text" placeholder="Job title ya company search karein..." />
       <select id="cityFilter">
         <option value="">All Cities</option>
@@ -85,52 +52,55 @@
         <option>IT &amp; Software</option><option>Education</option><option>Healthcare</option>
         <option>Remote</option>
       </select>
-    </div>
-  </section>
-
-  <main class="container">
-    <div class="section-head">
-      <div>
-        <h3>Latest Job Openings <span id="jobCount" class="badge">0 Jobs</span></h3>
-      </div>
-      <div class="tabs">
-        <button class="tab active" data-tab="all">All</button>
-        <button class="tab" data-tab="featured">Featured</button>
-      </div>
-    </div>
-
-    <div id="jobsList" class="jobs-grid"></div>
-    <div id="emptyState" class="empty" style="display:none;">
-      <h4>Koi job nahi mili</h4>
-      <p>Search filter change karein ya Admin panel se nayi job add karein.</p>
-    </div>
-
-    <section class="payments-section" id="paymentAccounts">
-      <h3>Payment &amp; Account Details</h3>
-      <p>Official JazzCash, Easypaisa aur Bank Account details (Admin Panel se update ki ja sakti hain).</p>
-      <div class="pay-grid">
-        <div class="pay-card jazz">
-          <h4>JazzCash</h4>
-          <div class="pay-row"><strong>Title:</strong> <span id="jcTitle"></span></div>
-          <div class="pay-row"><strong>Number:</strong> <span id="jcNumber"></span></div>
-          <button class="copy-btn" onclick="copyText(document.getElementById('jcNumber').textContent, this)">Copy Number</button>
-        </div>
-        <div class="pay-card easy">
-          <h4>Easypaisa</h4>
-          <div class="pay-row"><strong>Title:</strong> <span id="epTitle"></span></div>
-          <div class="pay-row"><strong>Number:</strong> <span id="epNumber"></span></div>
-          <button class="copy-btn" onclick="copyText(document.getElementById('epNumber').textContent, this)">Copy Number</button>
-        </div>
-        <div class="pay-card bank">
-          <h4>Bank Account</h4>
-          <div class="pay-row"><strong>Bank:</strong> <span id="bkName"></span></div>
-          <div class="pay-row"><strong>Title:</strong> <span id="bkTitle"></span></div>
-          <div class="pay-row"><strong>Account / IBAN:</strong> <span id="bkNumber"></span></div>
-          <button class="copy-btn" onclick="copyText(document.getElementById('bkNumber').textContent, this)">Copy Account</button>
-        </div>
-      </div>
     </section>
-  </main>
+
+    <main>
+      <div class="section-head">
+        <h3>Latest Job Openings <span id="jobCount" class="badge">0 Jobs</span></h3>
+        <div class="tabs">
+          <button class="tab active" data-tab="all">All</button>
+          <button class="tab" data-tab="featured">Featured</button>
+        </div>
+      </div>
+
+      <div id="jobsList" class="jobs-grid"></div>
+      <div id="emptyState" class="empty" style="display:none;">
+        <h4>Koi job nahi mili</h4>
+        <p>Search filter change karein ya Admin panel se nayi job add karein.</p>
+      </div>
+
+      <section class="payments-section" id="paymentAccounts">
+        <h3>Payment &amp; Account Details</h3>
+        <p class="meta">Official JazzCash, Easypaisa aur Bank Account details (Admin Panel se update ki ja sakti hain).</p>
+        <div class="pay-grid">
+          <div class="pay-card jazz">
+            <h4>JazzCash</h4>
+            <div class="pay-row"><strong>Title:</strong> <span id="jcTitle"></span></div>
+            <div class="pay-row"><strong>Number:</strong> <span id="jcNumber"></span></div>
+            <button class="copy-btn" onclick="copyText(document.getElementById('jcNumber').textContent, this)">Copy Number</button>
+          </div>
+          <div class="pay-card easy">
+            <h4>Easypaisa</h4>
+            <div class="pay-row"><strong>Title:</strong> <span id="epTitle"></span></div>
+            <div class="pay-row"><strong>Number:</strong> <span id="epNumber"></span></div>
+            <button class="copy-btn" onclick="copyText(document.getElementById('epNumber').textContent, this)">Copy Number</button>
+          </div>
+          <div class="pay-card bank">
+            <h4>Bank Account</h4>
+            <div class="pay-row"><strong>Bank:</strong> <span id="bkName"></span></div>
+            <div class="pay-row"><strong>Title:</strong> <span id="bkTitle"></span></div>
+            <div class="pay-row"><strong>Account / IBAN:</strong> <span id="bkNumber"></span></div>
+            <button class="copy-btn" onclick="copyText(document.getElementById('bkNumber').textContent, this)">Copy Account</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Pakistan Jobs Hub &middot;
+      <a class="stealth-link" href="./admin.html" aria-label="Portal Portal">Staff</a>
+    </footer>
+  </div>
 
   <div id="jobModal" class="modal-backdrop">
     <div class="modal">
@@ -151,34 +121,69 @@
     </div>
   </div>
 
-  <footer>© 2026 Pakistan Jobs Hub — Powered by Live Firebase Sync</footer>
-
   <script>
     const JOBS_KEY = "pjh_jobs_v1";
     const ACCOUNTS_KEY = "pjh_accounts_v1";
+
+    const DEFAULT_JOBS = [
+      { id: 1, title: "Assistant Director (BPS-17)", org: "FPSC", category: "Government", city: "Islamabad", type: "Permanent", salary: "PKR 95,000 - 130,000", deadline: "2027-01-25", featured: true, description: "Federal administration role.", applyLink: "#" },
+      { id: 2, title: "Senior Full Stack Engineer", org: "Systems Limited", category: "IT & Software", city: "Lahore", type: "Full-time", salary: "PKR 250,000 - 380,000", deadline: "2027-02-10", featured: true, description: "React, Node.js, and cloud architecture.", applyLink: "#" },
+      { id: 3, title: "Relationship Manager", org: "Meezan Bank", category: "Banking", city: "Karachi", type: "Full-time", salary: "PKR 140,000 - 200,000", deadline: "2027-01-30", featured: false, description: "Client onboarding and portfolio management.", applyLink: "#" },
+      { id: 4, title: "Medical Officer", org: "Shaukat Khanum", category: "Healthcare", city: "Peshawar", type: "Full-time", salary: "PKR 160,000 - 220,000", deadline: "2027-02-05", featured: false, description: "MBBS with valid PMDC registration.", applyLink: "#" },
+      { id: 5, title: "Lecturer Computer Science", org: "National University", category: "Education", city: "Multan", type: "Contract", salary: "PKR 90,000 - 120,000", deadline: "2027-02-15", featured: false, description: "MS/BS CS teaching and lab supervision.", applyLink: "#" },
+      { id: 6, title: "Product Designer (Remote)", org: "PakRemote Labs", category: "Remote", city: "Remote", type: "Remote", salary: "USD 1,200 - 1,800", deadline: "2027-02-20", featured: true, description: "Design systems and web prototypes.", applyLink: "#" }
+    ];
+
     const DEFAULT_ACCOUNTS = {
       jazzcash: { title: "Update in Admin Panel", number: "0300-0000000" },
       easypaisa: { title: "Update in Admin Panel", number: "0345-0000000" },
       bank: { bankName: "Bank Name", title: "Update in Admin Panel", number: "PK00XXXX0000000000000000" }
     };
+
     let activeTab = "all";
 
     function loadJobs() {
-      try { return JSON.parse(localStorage.getItem(JOBS_KEY)) || []; } catch { return []; }
+      try {
+        const raw = localStorage.getItem(JOBS_KEY);
+        if (!raw) {
+          localStorage.setItem(JOBS_KEY, JSON.stringify(DEFAULT_JOBS));
+          return [...DEFAULT_JOBS];
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          localStorage.setItem(JOBS_KEY, JSON.stringify(DEFAULT_JOBS));
+          return [...DEFAULT_JOBS];
+        }
+        return parsed;
+      } catch {
+        return [...DEFAULT_JOBS];
+      }
     }
+
     function loadAccounts() {
-      try { return { ...DEFAULT_ACCOUNTS, ...(JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {}) }; } catch { return DEFAULT_ACCOUNTS; }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+        return {
+          jazzcash: { ...DEFAULT_ACCOUNTS.jazzcash, ...(parsed.jazzcash || {}) },
+          easypaisa: { ...DEFAULT_ACCOUNTS.easypaisa, ...(parsed.easypaisa || {}) },
+          bank: { ...DEFAULT_ACCOUNTS.bank, ...(parsed.bank || {}) }
+        };
+      } catch {
+        return DEFAULT_ACCOUNTS;
+      }
     }
+
     function renderAccounts() {
       const a = loadAccounts();
-      document.getElementById("jcTitle").textContent = a.jazzcash?.title || "-";
-      document.getElementById("jcNumber").textContent = a.jazzcash?.number || "-";
-      document.getElementById("epTitle").textContent = a.easypaisa?.title || "-";
-      document.getElementById("epNumber").textContent = a.easypaisa?.number || "-";
-      document.getElementById("bkName").textContent = a.bank?.bankName || "-";
-      document.getElementById("bkTitle").textContent = a.bank?.title || "-";
-      document.getElementById("bkNumber").textContent = a.bank?.number || "-";
+      document.getElementById("jcTitle").textContent = a.jazzcash.title || "-";
+      document.getElementById("jcNumber").textContent = a.jazzcash.number || "-";
+      document.getElementById("epTitle").textContent = a.easypaisa.title || "-";
+      document.getElementById("epNumber").textContent = a.easypaisa.number || "-";
+      document.getElementById("bkName").textContent = a.bank.bankName || "-";
+      document.getElementById("bkTitle").textContent = a.bank.title || "-";
+      document.getElementById("bkNumber").textContent = a.bank.number || "-";
     }
+
     function copyText(text, btn) {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(text || "").then(() => {
@@ -187,38 +192,43 @@
         setTimeout(() => { btn.textContent = old; }, 1200);
       });
     }
+
     function renderJobs() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const city = document.getElementById("cityFilter").value;
       const cat = document.getElementById("catFilter").value;
       const all = loadJobs();
-      const filtered = all.filter(j => {
+
+      const filtered = all.filter((j) => {
         if (activeTab === "featured" && !j.featured) return false;
         if (city && j.city !== city) return false;
         if (cat && j.category !== cat) return false;
-        if (q && !((j.title || "").toLowerCase().includes(q) || (j.org || "").toLowerCase().includes(q))) return false;
+        if (q && !(j.title || "").toLowerCase().includes(q) && !(j.org || "").toLowerCase().includes(q)) return false;
         return true;
       });
+
       document.getElementById("jobCount").textContent = filtered.length + " Jobs";
       const list = document.getElementById("jobsList");
       const empty = document.getElementById("emptyState");
       list.innerHTML = "";
+
       if (!filtered.length) {
         empty.style.display = "block";
         return;
       }
       empty.style.display = "none";
-      filtered.forEach(j => {
+
+      filtered.forEach((j) => {
         const card = document.createElement("div");
         card.className = "job-card" + (j.featured ? " vip" : "");
         card.innerHTML = `
           <div>
-            ${j.featured ? '<span class="badge vip">Featured VIP</span>' : ''}
+            ${j.featured ? '<span class="badge vip">Featured VIP</span>' : ""}
             <span class="badge">${j.category || "General"}</span>
             <span class="badge">${j.city || "Pakistan"}</span>
           </div>
           <h4>${j.title || "Untitled Job"}</h4>
-          <p class="meta">${j.org || ""} • ${j.type || "Full-time"}</p>
+          <p class="meta">${j.org || ""} &middot; ${j.type || "Full-time"}</p>
           <p class="meta">Salary: ${j.salary || "Not disclosed"} | Last Date: ${j.deadline || "-"}</p>
           <button class="btn btn-primary" style="margin-top:auto;">View Details</button>
         `;
@@ -226,6 +236,7 @@
         list.appendChild(card);
       });
     }
+
     function openModal(j) {
       document.getElementById("mTitle").textContent = j.title || "";
       document.getElementById("mOrg").textContent = j.org || "";
@@ -237,22 +248,30 @@
       document.getElementById("mApply").href = j.applyLink || "#";
       document.getElementById("jobModal").classList.add("open");
     }
+
     function closeModal() {
       document.getElementById("jobModal").classList.remove("open");
     }
-    document.querySelectorAll(".tab").forEach(btn => {
+
+    document.querySelectorAll(".tab").forEach((btn) => {
       btn.onclick = () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeTab = btn.dataset.tab;
         renderJobs();
       };
     });
-    ["searchInput", "cityFilter", "catFilter"].forEach(id => {
+
+    ["searchInput", "cityFilter", "catFilter"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderJobs);
       document.getElementById(id).addEventListener("change", renderJobs);
     });
-    window.addEventListener("storage", () => { renderJobs(); renderAccounts(); });
+
+    window.addEventListener("storage", () => {
+      renderJobs();
+      renderAccounts();
+    });
+
     renderAccounts();
     renderJobs();
   </script>
